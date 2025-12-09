@@ -3,6 +3,7 @@ import { Link, useLoaderData } from "react-router-dom";
 import type { Todo } from "../types/todo";
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<Todo> {
+	await new Promise((resolve) => setTimeout(resolve, 2000));
 	const { id } = params;
 	if (!id) {
 		throw new Response("Todo ID is required", { status: 400 });

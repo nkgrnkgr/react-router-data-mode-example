@@ -2,6 +2,7 @@ import { Link, useLoaderData } from "react-router-dom";
 import type { Todo } from "../types/todo";
 
 export async function loader(): Promise<Todo[]> {
+	await new Promise((resolve) => setTimeout(resolve, 2000));
 	const response = await fetch("https://jsonplaceholder.typicode.com/todos");
 	if (!response.ok) {
 		throw new Response("Failed to fetch todos", { status: response.status });
